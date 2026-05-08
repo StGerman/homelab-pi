@@ -6,14 +6,17 @@ When a decision is locked in, the row gets dated and the rationale moves to its 
 
 ---
 
-## 1. Provision with Terraform? — **OPEN**
+## 1. Provisioning approach — **OPEN**
 
 | Option | Pros | Cons |
 |---|---|---|
-| **Ansible only** *(recommended)* | Agentless over SSH, idempotent, fits single-host config, low ceremony | No state file; drift detection manual |
-| Terraform + Ansible | State, plan/apply discipline, future cloud-ready | Overkill for one host; TF doesn't really do OS config |
+| **Ansible + cloud-init** *(recommended)* | cloud-init handles first-boot (hostname, SSH keys, packages) from SD card image; Ansible handles ongoing idempotent config and drift correction | Two tools to learn; cloud-init runs once so ongoing state still needs Ansible |
+| Ansible only | Simpler mental model; one tool for everything | First-boot bootstrap is more manual without cloud-init |
+| Shell scripts + Makefile | No dependencies, universally readable | Not idempotent; defensive guards required everywhere; doesn't scale past ~200 lines |
+| NixOS | Fully declarative OS in git; atomic rollbacks; SOPS-native via agenix/sops-nix; aarch64/Pi supported via `sd-image-aarch64-installer` | Steep Nix-language learning curve breaks the "stranger deploys in under an hour" success criterion; smaller community for Pi-specific recipes (k3s/MCP/Grafana guides assume Debian); reframes the project as "NixOS reference" rather than "Linux reference"; cloud-init becomes redundant since `configuration.nix` already covers first-boot |
+| Terraform + Ansible | State, plan/apply discipline, future cloud-ready | Terraform doesn't do OS config; overkill for one host; use Terraform only when touching cloud APIs |
 
-**Recommendation: Ansible only.** Reconsider Terraform when (a) we provision a second host, or (b) we start touching cloud APIs (Cloudflare DNS, Tailscale ACLs).
+**Recommendation: Ansible + cloud-init.** Use cloud-init for first-boot setup (hostname, SSH keys, base packages) baked into the SD card image. Use Ansible for all ongoing configuration and drift correction. Reconsider adding Terraform when (a) we provision a second host, or (b) we start touching cloud APIs (Cloudflare DNS, Tailscale ACLs). NixOS was considered and rejected for v1 because its learning curve conflicts with the stranger-friendly success criterion; it remains an interesting target for a possible `homelab-pi-nix` sequel repo.
 
 ---
 
