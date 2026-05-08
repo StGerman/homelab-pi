@@ -11,7 +11,7 @@
 - **LLM gateway** — multi-provider routing, key & budget management, request logging.
 - **MCP gateway(s)** — proxy MCP servers (local and remote) to MCP clients.
 - **Agent runtime** — containerized agents (Anthropic SDK and friends) on `linux/arm64`.
-- **Observability** — LLM traces (Phoenix on Pi), infra metrics & logs (Grafana Cloud free tier).
+- **Observability** — infra metrics & logs (Grafana Cloud free tier); LLM traces TBD (Grafana Cloud AI Observability vs Phoenix on Pi — Phase 5 decision).
 - **GitOps** — repo as source of truth via Flux.
 - **Backups** — Restic to Backblaze B2 for the small amount of state that can't be reproduced from git.
 
@@ -36,7 +36,7 @@
 | Component | Where | Why |
 |---|---|---|
 | k3s, Flux, MCP servers, agents | Pi | Need LAN access or operate on local data |
-| LLM trace store (Phoenix) | Pi | Trace payloads contain prompt content; keep local for privacy |
+| LLM trace store | TBD (Pi: Phoenix, or Cloud: Grafana AI Observability) | Phase 5 decision — privacy of prompt content vs single-pane-of-glass with infra |
 | LLM gateway | TBD (Pi or Cloudflare Worker) | Decision deferred to Phase 4 |
 | Infra metrics + logs | Grafana Cloud free tier | Free, no Pi RAM, no state on Pi |
 | Backups | Backblaze B2 (~$0.005/GB/month) | Off-site by definition |

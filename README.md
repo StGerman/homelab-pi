@@ -31,7 +31,7 @@ Full host facts in [`docs/host.md`](docs/host.md).
 - **LLM gateway** — multi-provider routing, key & budget management *(product TBD — see [decisions](docs/decisions.md))*
 - **MCP gateways** — proxy MCP servers (Home Assistant, etc.) to remote Claude / Claude Code clients
 - **Agent runtime** — containerized agents on `linux/arm64`
-- **Observability** — Phoenix on Pi for LLM traces; Grafana Cloud free tier for infra metrics + logs
+- **Observability** — Grafana Cloud free tier for infra metrics + logs; LLM trace product TBD (Grafana Cloud AI Observability vs Phoenix on Pi — see [decisions](docs/decisions.md))
 - **GitOps** — Flux with the repo as source of truth
 - **Backups** — Restic to Backblaze B2 for the small amount of state that can't be reproduced from git
 - **Access** — Tailscale-only; no SSO front door (ACLs are sufficient at this scale)

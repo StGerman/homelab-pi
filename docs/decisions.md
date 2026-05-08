@@ -44,17 +44,24 @@ Reference: <https://canonical.com/microk8s/compare>.
 
 ---
 
-## 4. LLM observability / traces — **OPEN**
+## 4. LLM observability / traces — **OPEN (no recommendation yet)**
+
+Two strong candidates; deciding at Phase 5 once we wire observability and have a real workload to compare against.
 
 | Option | Footprint | Notes |
 |---|---|---|
-| **Arize Phoenix on Pi** *(recommended)* | ~200–300 MB, SQLite-backed | Self-hosted, purpose-built LLM-trace UI, OTel-native, ARM64 image. Trace payloads contain prompts → keep local. |
-| Langfuse Cloud (free tier) | 0 MB on Pi | Best UX; needs payload-logging-off config to keep prompts local. Acceptable but not aligned with the "self-hosted reference" framing. |
-| DIY: structured JSON logs → Grafana Cloud Loki | ~50 MB on Pi (shipper) | Reuses Grafana Cloud (already chosen). No per-trace UI. |
-| Lunary | ~400 MB, Postgres | OSS; less polish than Langfuse, lighter than self-hosted Langfuse |
+| **Grafana Cloud AI Observability** | 0 MB on Pi (thin SDK in agent process) | Single pane of glass with infra metrics + logs (already on Grafana Cloud). Purpose-built LLM UI: conversations, tool calls, token/cost. Free tier: 50 GB traces / 14-day retention — vastly more than this homelab will produce. **Concern:** prompts + responses leave the Pi to Grafana's cloud. Redaction would require an OTel collector layer in front. |
+| **Arize Phoenix on Pi** | ~200–300 MB, SQLite-backed | Self-hosted, purpose-built LLM-trace UI, OTel-native, ARM64 image. **Privacy:** trace payloads stay on the Pi. **Concern:** one more component to run; second observability backend to context-switch into. |
+| Langfuse Cloud (free tier) | 0 MB on Pi | Best LLM-trace UX as a product; not aligned with the "consolidate into Grafana Cloud" reference story. Payload-logging-off keeps prompts local. |
+| DIY: structured JSON logs → Grafana Cloud Loki | ~50 MB on Pi (shipper) | Reuses Grafana Cloud. No per-trace LLM UI. |
+| Lunary | ~400 MB, Postgres | OSS; less polish than Langfuse, lighter than self-hosted Langfuse. |
 | **Reject:** self-hosted Langfuse / Helicone / Pezzo / OpenLIT | ~1.5–2 GB (ClickHouse) | Too heavy for an 8 GB Pi. |
 
-**Recommendation: Phoenix on Pi.** Only self-hosted option that gives a real LLM-trace UI without ClickHouse. Privacy story: prompts/responses never leave the Pi.
+**Decision criteria for Phase 5:**
+
+- Is the privacy posture acceptable for the substrate's *example* traces? (Probably yes — they're toy calls.)
+- Does `family-office` need prompt-content privacy? (Yes — financial data.) If so, the substrate can default to Grafana Cloud while the tenant overrides to Phoenix locally, *or* family-office puts a redacting OTel collector between its agents and Grafana Cloud. The substrate doesn't have to dictate.
+- Free-tier limits hold up at our volume? (Almost certainly — a typical LLM trace is a few KB; 50 GB ≈ 10M+ traces/month.)
 
 ---
 
@@ -87,7 +94,7 @@ A locked-in design tenet, not an open question.
 | k3s, Flux | ✅ | — | The substrate itself |
 | MCP servers needing LAN access | ✅ | — | Have to be where the LAN is |
 | Agents acting on local data | ✅ | — | Same |
-| LLM trace store (Phoenix) | ✅ | — | Prompts contain potentially sensitive content |
+| LLM trace store | ✅ or — | TBD | Phase 5 — Phoenix-on-Pi vs Grafana Cloud AI Observability (see §4) |
 | LLM gateway | ✅ or — (CF Worker) | TBD | Phase 4 decision |
 | Infra metrics + logs | — | Grafana Cloud | Free, no Pi RAM, no state on Pi |
 | Backups | — | Backblaze B2 | Off-site by definition |

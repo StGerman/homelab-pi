@@ -25,7 +25,7 @@ When in doubt about scope or intent, [`docs/spec.md`](docs/spec.md) is canonical
   - k3s: ~500 MB
   - Flux (not ArgoCD): ~300 MB
   - LLM gateway *(product TBD)*: ~50 MB (Cloudflare Worker) up to ~500 MB (LiteLLM) depending on choice
-  - Phoenix (LLM traces): ~250 MB
+  - LLM traces *(product TBD)*: 0 MB (Grafana Cloud AI Observability) or ~250 MB (Phoenix on Pi)
   - Grafana Cloud agent (metrics/logs shipper): ~150 MB
   - Headroom for OS, agents, MCP servers: keep ≥ 2 GB free.
 - **Single node, single point of failure.** Failure tolerance is **zero** — it's a homelab. No HA. State that matters → Restic to Backblaze B2; everything else reproducible from git.
@@ -37,8 +37,8 @@ When in doubt about scope or intent, [`docs/spec.md`](docs/spec.md) is canonical
 
 **Pi for things that must be local; cloud free tiers for everything else.**
 
-- **Pi-local:** k3s, Flux, MCP servers needing LAN access, agents acting on local data, Phoenix (privacy: traces stay on the Pi), the LLM gateway *(if a self-hosted option is chosen)*.
-- **Cloud free tiers:** Grafana Cloud (metrics + logs), Backblaze B2 (Restic backups), GitHub Container Registry (images), Tailscale (VPN), optionally Cloudflare Workers (LLM gateway, if chosen).
+- **Pi-local:** k3s, Flux, MCP servers needing LAN access, agents acting on local data, the LLM gateway *(if a self-hosted option is chosen)*, and optionally Phoenix *(if we end up wanting LLM trace payloads to stay on-Pi)*.
+- **Cloud free tiers:** Grafana Cloud (metrics + logs, and possibly AI Observability for LLM traces), Backblaze B2 (Restic backups), GitHub Container Registry (images), Tailscale (VPN), optionally Cloudflare Workers (LLM gateway, if chosen).
 
 This is itself part of the lesson: most homelab repos try to host everything and end up with under-resourced toy installs.
 
@@ -68,7 +68,7 @@ Tracked in [`docs/decisions.md`](docs/decisions.md):
 1. Provisioning: **Ansible only** (recommended) vs Terraform.
 2. Container orchestration: **k3s** (recommended) vs MicroK8s vs k0s vs Compose.
 3. GitOps: **Flux** (recommended) vs ArgoCD vs Helmfile-only.
-4. LLM observability: **Phoenix on Pi** (recommended) vs Langfuse Cloud vs DIY-Loki vs Lunary.
+4. LLM observability: **OPEN** — Grafana Cloud AI Observability vs Phoenix on Pi (top two), Langfuse Cloud / DIY-Loki / Lunary (also-rans). Deciding at Phase 5.
 5. **LLM gateway: open spectrum** — LiteLLM, Bifrost, Portkey, Cloudflare Worker, no-gateway. Decide at Phase 4.
 6. **What runs on Pi vs cloud** — guiding principle table (already locked in).
 
