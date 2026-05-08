@@ -1,0 +1,79 @@
+# NOTE: this is a PUBLIC repository.
+# Never commit plaintext secrets. All secrets go through SOPS or sealed-secrets,
+# encrypted at rest in git. Run `gitleaks detect` (or the pre-commit hook) before
+# any push. See CLAUDE.md > "Safety rails" for the full rules.
+
+# macOS
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Secrets and local state
+.env
+.env.*
+!.env.example
+secrets/
+*.key
+*.pem
+# NOTE: *.crt is ignored by default to keep TLS private material out of git.
+#       If a public CA bundle ever needs to be committed, allowlist it explicitly:
+#         !path/to/ca-bundle.crt
+*.crt
+kubeconfig
+*.kubeconfig
+.sops.agekey
+*.agekey
+
+# Terraform (in case we add it later)
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+
+# Ansible
+*.retry
+inventory.local
+inventory.local.yml
+inventory.local.yaml
+.vault_pass
+.vault_pass.txt
+
+# Helm / Kubernetes
+charts/*.tgz
+*.local.values.yaml
+*.local.values.yml
+
+# Python (agent prototyping)
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node (if we touch any JS tooling)
+node_modules/
+dist/
+build/
+.npm/
+.pnpm-store/
+
+# OS / misc
+*.log
+*.tmp
+*.bak
