@@ -8,7 +8,7 @@
 
 1. **Reusable homelab reference** — generic, well-documented, forkable. When two options are close, pick the one a stranger can follow.
 2. **Learning** — k3s, Flux, MCP, OTel, Phoenix touched in depth.
-3. **Substrate for the `family-office` tenant** — a separate (deferred) public repo doing Gmail expense ingestion → SQLite. The substrate's design is informed by this workload but stays generic.
+3. **End-to-end agentic loop** — an agent that can observe, reason about, and act on its own infrastructure through MCP tools.
 
 When in doubt about scope or intent, [`docs/spec.md`](docs/spec.md) is canonical.
 
@@ -55,7 +55,7 @@ No SSO front door. **Tailscale ACLs are the authn/authz boundary.** Two users (S
 
 ## Safety rails
 
-- **Never commit secrets.** API keys, kubeconfigs, age private keys, `.env`, TLS keys, Gmail OAuth tokens — none. The `.gitignore` is line-of-defense one; gitleaks pre-commit will be line two.
+- **Never commit secrets.** API keys, kubeconfigs, age private keys, `.env`, TLS keys, OAuth tokens — none. The `.gitignore` is line-of-defense one; gitleaks pre-commit will be line two.
 - **Never push to `main` without explicit confirmation.** Commit and push are separate steps.
 - **Treat the Pi as a single point of failure.** Don't run destructive commands on it without confirming intent and having a backup path (B2 once state exists).
 - **No `--no-verify` on commits, no `--force` on push, no `reset --hard` without asking.**
@@ -73,4 +73,4 @@ Tracked in [`docs/decisions.md`](docs/decisions.md):
 6. **What runs on Pi vs cloud** — guiding principle table (already locked in).
 
 Items still without a recommendation:
-- MCP gateway product (Phase 6).
+- MCP gateway product + infra MCP suite (Phase 6).

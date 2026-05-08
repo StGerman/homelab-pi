@@ -60,14 +60,14 @@ Two strong candidates; deciding at Phase 5 once we wire observability and have a
 **Decision criteria for Phase 5:**
 
 - Is the privacy posture acceptable for the substrate's *example* traces? (Probably yes — they're toy calls.)
-- Does `family-office` need prompt-content privacy? (Yes — financial data.) If so, the substrate can default to Grafana Cloud while the tenant overrides to Phoenix locally, *or* family-office puts a redacting OTel collector between its agents and Grafana Cloud. The substrate doesn't have to dictate.
+- Is there any privacy-sensitive data in traces? For this homelab: no. Factor this in if future tenants run sensitive workloads.
 - Free-tier limits hold up at our volume? (Almost certainly — a typical LLM trace is a few KB; 50 GB ≈ 10M+ traces/month.)
 
 ---
 
 ## 5. LLM gateway — **OPEN (spectrum)**
 
-Decision deferred to Phase 4 with the actual workload (Gmail expense ingestion volume) in hand.
+Decision deferred to Phase 4 with the actual agent workload volume in hand.
 
 | Option | Where | RAM | Notes |
 |---|---|---|---|
@@ -79,7 +79,7 @@ Decision deferred to Phase 4 with the actual workload (Gmail expense ingestion v
 
 **Decision criteria for Phase 4:**
 
-- Will family-office actually saturate the free Cloudflare Worker quota? (Almost certainly no.)
+- Will this homelab's agent workload saturate the free Cloudflare Worker quota? (Almost certainly no.)
 - Do we need budget caps and key rotation across multiple providers? (Probably yes — multiple providers worth using for the homelab reference.)
 - Is the gateway's RAM overhead worth it on the Pi vs zero on Cloudflare? (Lean cloud unless local logging matters.)
 
@@ -113,6 +113,3 @@ A locked-in design tenet, not an open question.
 - **Container registry:** GHCR.
 - **Infra metrics / logs:** Grafana Cloud free tier.
 
-## Family-office tenant — out of scope here
-
-Will live in a separate public repo (not yet created). Planned v1 = Gmail expense ingestion → SQLite + Restic to B2. Telegram and Obsidian are v2/v3. That repo will track its own decisions doc.

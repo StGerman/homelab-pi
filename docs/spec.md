@@ -4,7 +4,7 @@
 
 1. **Reusable homelab reference.** Public on GitHub from day one. Generic enough to fork; documented enough to deploy in under an hour.
 2. **Learning.** Touch k3s, Flux, MCP, OTel, Phoenix end-to-end on hardware that punishes waste.
-3. **Substrate for the `family-office` tenant** — a separate (deferred) public repo containing personal agents (Gmail expense ingestion first). The substrate's design is informed by this workload but stays generic.
+3. **Demonstrate an end-to-end agentic loop** — an agent that can observe, reason about, and act on its own infrastructure through MCP tools.
 
 ## In scope
 
@@ -62,7 +62,7 @@ The substrate is "v1 done" when **all** of the following are true:
 2. The full stack — k3s, Flux, gateway, MCP gateway, Phoenix, Grafana-Cloud agent — is described entirely by files in this repo. `git pull && flux reconcile` reproduces it on a fresh SD card.
 3. An MCP server proxied through the MCP gateway is reachable to a Claude / Claude Code client and returns tool results end-to-end.
 4. An LLM call through the gateway from a laptop produces a trace in Phoenix.
-5. The planned `family-office` repo can deploy on top of this substrate without modifying anything in `homelab-pi`.
+5. An agent using the infra MCP suite (filesystem, GitHub, kubectl, Grafana) can answer "is anything broken?" and propose a fix via a git commit without any human shell access.
 
 ## Stretch goals (post-v1)
 
